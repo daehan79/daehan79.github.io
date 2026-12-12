@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qualys - 엔터프라이즈 취약점 및 공격표면 관리</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-light: #f8fafc;
+      --primary: #2563eb;
+      --accent: #e11d48;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text-main); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 5%; background: rgba(11, 17, 32, 0.95);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2); color: var(--white);
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; }
+    nav > ul { display: flex; list-style: none; gap: 2.2rem; font-weight: 500; align-items: center; }
+    nav > ul > li { position: relative; padding: 0.5rem 0; }
+    nav > ul > li > a:hover { color: #60a5fa; }
+
+    .dropdown-menu {
+      display: none; position: absolute; top: 100%; left: 0; min-width: 180px;
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 8px;
+      padding: 0.5rem 0; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); list-style: none;
+    }
+    .dropdown:hover .dropdown-menu { display: block; }
+    .dropdown-menu li a { display: block; padding: 0.7rem 1.2rem; font-size: 0.95rem; color: #e2e8f0; }
+    .dropdown-menu li a:hover { background: #1e293b; color: #60a5fa; }
+
+    /* 서브페이지 상단 배너 */
+    .sub-hero {
+      padding: 11rem 10% 6rem;
+      background: linear-gradient(135deg, #0b1120 0%, #1e1b4b 100%);
+      color: var(--white);
+    }
+    .sub-hero .badge {
+      display: inline-block; background: rgba(225, 29, 72, 0.25); color: #fda4af;
+      padding: 0.35rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem;
+    }
+    .sub-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 1rem; }
+    .sub-hero p { font-size: 1.15rem; color: #cbd5e1; max-width: 700px; }
+
+    section { padding: 5rem 10%; }
+    .section-title { margin-bottom: 3rem; }
+    .section-title h2 { font-size: 1.85rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .section-title p { color: var(--text-muted); }
+
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.8rem;
+    }
+    .feature-card {
+      padding: 2rem; border: 1px solid #e2e8f0; border-radius: 12px; background: var(--white);
+    }
+    .feature-card h3 { font-size: 1.2rem; margin-bottom: 0.7rem; color: var(--bg-dark); }
+    .feature-card p { font-size: 0.95rem; color: var(--text-muted); }
+
+    .arch-box {
+      background: var(--bg-light); border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 2.5rem; margin-top: 2rem;
+    }
+    .arch-box ul { margin-left: 1.2rem; color: var(--text-main); line-height: 2; }
+
+    footer {
+      background: var(--bg-dark); color: #94a3b8; padding: 3.5rem 10%; font-size: 0.9rem;
+    }
+    .footer-bottom { border-top: 1px solid #1e293b; padding-top: 1.5rem; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">BRAND LOGO</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li class="dropdown">
+          <a href="index.html#solution" style="color: #60a5fa;">Solution ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="stellarcyber.html">StellarCyber</a></li>
+            <li><a href="qualys.html">Qualys</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#contact">News & Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="sub-hero">
+    <span class="badge">Enterprise TruRisk™ Platform</span>
+    <h1>Qualys</h1>
+    <p>IT 자산 식별부터 취약점 우선순위 지정, 외부 공격 표면 관리(EASM) 및 패치 자동화까지 기업의 사이버 리스크를 정량화하고 선제적으로 제거합니다.</p>
+  </div>
+
+  <section>
+    <div class="section-title">
+      <h2>핵심 모듈 (Core Modules)</h2>
+      <p>전사 IT 인프라에 대한 지속적인 가시성과 컴플라이언스를 확보합니다.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>VMDR (취약점 관리·탐지·대응)</h3>
+        <p>자산 식별, 취약점 스캔, 위협 인텔리전스 기반 위험도(TruRisk) 산출 및 패치 배포를 단일 워크플로우로 제공합니다.</p>
+      </div>
+      <div class="feature-card">
+        <h3>CSAM / EASM (공격 표면 관리)</h3>
+        <p>외부에 노출된 미관리 자산, 만료된 인증서, 섀도우 IT를 자동으로 탐색해 공격자의 침투 경로를 사전에 차단합니다.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Policy Compliance (컴플라이언스)</h3>
+        <p>CIS 벤치마크 및 주요 보안 규정 준수 여부를 자동 점검하여 감사 대응 시간과 운영 리소스를 절감합니다.</p>
+      </div>
+      <div class="feature-card">
+        <h3>WAS (웹 애플리케이션 스캐닝)</h3>
+        <p>웹 애플리케이션과 API의 잠재적 보안 약점을 정밀 진단하여 OWASP Top 10 위협에 선제 대응합니다.</p>
+      </div>
+    </div>
+
+    <div class="arch-box">
+      <h3 style="margin-bottom: 1rem;">도입 기대효과</h3>
+      <ul>
+        <li>수만 개의 취약점 중 실제 악용 가능성이 높은 고위험 취약점을 우선 조치하여 보안 효율 극대화</li>
+        <li>경량 클라우드 에이전트 및 가상 스캐너를 통한 하이브리드·멀티클라우드 환경 통합 관리</li>
+        <li>경영진과 실무자를 위한 직관적인 리스크 스코어 대시보드 제공</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>회사명 또는 사이트명</strong> | 주소 : 서울특별시 영등포구 여의대방로 67길 22 | 이메일 : contact@example.com</div>
+    <div class="footer-bottom">© 2026 Brand Inc. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

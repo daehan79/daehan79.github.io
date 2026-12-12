@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기업/프로젝트 소개 홈페이지</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-light: #f8fafc;
+      --primary: #2563eb;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text-main); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    /* 1. 상단 고정 헤더 */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 5%; transition: background 0.3s, box-shadow 0.3s;
+      color: var(--white);
+    }
+    header.scrolled {
+      background: rgba(11, 17, 32, 0.95);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; }
+    nav ul { display: flex; list-style: none; gap: 2rem; font-weight: 500; }
+    nav ul li a:hover { color: #60a5fa; }
+
+    /* 2. 히어로 섹션 (풀스크린 다크 배너) */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(11, 17, 32, 0.72), rgba(11, 17, 32, 0.85)),
+                  url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 10%; color: var(--white);
+    }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.2; margin-bottom: 1.2rem; }
+    .hero p { font-size: 1.15rem; color: #cbd5e1; max-width: 600px; margin-bottom: 2rem; }
+    .btn-primary {
+      display: inline-block; width: fit-content; padding: 0.85rem 2rem;
+      background: var(--primary); color: var(--white); border-radius: 6px; font-weight: 600;
+    }
+
+    /* 공통 섹션 스타일 */
+    section { padding: 6rem 10%; }
+    .section-title { text-align: center; margin-bottom: 3.5rem; }
+    .section-title h2 { font-size: 2rem; font-weight: 700; margin-bottom: 0.8rem; }
+    .section-title p { color: var(--text-muted); max-width: 620px; margin: 0 auto; }
+
+    /* 3. 사업분야 그리드 */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.8rem;
+    }
+    .service-card {
+      padding: 2rem; border: 1px solid #e2e8f0; border-radius: 12px;
+      background: var(--white); transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.06); }
+    .service-card h3 { font-size: 1.2rem; margin-bottom: 0.7rem; color: var(--bg-dark); }
+    .service-card p { font-size: 0.95rem; color: var(--text-muted); }
+
+    /* 4. 뉴스 & 소식 카드 그리드 */
+    .news-section { background: var(--bg-light); }
+    .news-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.8rem;
+    }
+    .news-card {
+      background: var(--white); border-radius: 10px; overflow: hidden;
+      border: 1px solid #e2e8f0; display: flex; flex-direction: column;
+    }
+    .news-thumb { height: 170px; background: #1e293b; }
+    .news-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .news-body h4 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+    .news-body p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .news-date { font-size: 0.8rem; color: #94a3b8; }
+
+    /* 5. 하단 CTA 배너 */
+    .cta-banner {
+      background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.9)),
+                  url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      color: var(--white); text-align: center; padding: 5rem 10%;
+    }
+    .cta-banner h2 { font-size: 1.9rem; margin-bottom: 1.5rem; }
+
+    /* 6. 푸터 */
+    footer {
+      background: var(--bg-dark); color: #94a3b8; padding: 3.5rem 10%; font-size: 0.9rem;
+    }
+    .footer-info { margin-bottom: 1.5rem; line-height: 1.8; }
+    .footer-bottom { border-top: 1px solid #1e293b; padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    @media (max-width: 768px) {
+      nav ul { display: none; } /* 모바일 메뉴 확장 가능 */
+    }
+  </style>
+</head>
+<body>
+
+  <header id="navbar">
+    <div class="logo">BRAND LOGO</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#news">News & Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h1>We are leading<br>the security solutions</h1>
+    <p>기업, 공공, 금융 등의 다양한 산업에서 발생할 수 있는 위협에 대응할 수 있는 차세대 시스템을 제공합니다.</p>
+    <a href="#about" class="btn-primary">자세히 보기</a>
+  </section>
+
+  <section id="about">
+    <div class="section-title">
+      <h2>사업분야</h2>
+      <p>시스템 통합, 유지보수, 아웃소싱부터 전반적인 전략 컨설팅까지 비즈니스에 최적화된 서비스를 제공합니다.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>솔루션 구축 및 통합</h3>
+        <p>고객 환경에 최적화된 차세대 플랫폼 설계 및 안정적인 시스템 구축을 지원합니다.</p>
+      </div>
+      <div class="service-card">
+        <h3>전략 컨설팅</h3>
+        <p>비즈니스 환경 분석을 바탕으로 맞춤형 아키텍처와 운영 전략을 수립합니다.</p>
+      </div>
+      <div class="service-card">
+        <h3>기술지원 및 유지보수</h3>
+        <p>전담 엔지니어의 신속한 장애 대응과 정기 점검으로 무중단 운영을 보장합니다.</p>
+      </div>
+      <div class="service-card">
+        <h3>전문 아웃소싱</h3>
+        <p>검증된 전문 인력을 통해 효율적인 운영 관리 및 관제 체계를 제공합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="news-section">
+    <div class="section-title">
+      <h2>News</h2>
+      <p>최신 프로젝트 소식과 기술 인사이트를 확인하세요.</p>
+    </div>
+    <div class="news-grid">
+      <article class="news-card">
+        <div class="news-thumb"></div>
+        <div class="news-body">
+          <div>
+            <h4>차세대 통합 분석 플랫폼 구축 사례</h4>
+            <p>AI 기반 이상징후 탐지 및 실시간 대응 체계 고도화 프로젝트 완료 소식입니다.</p>
+          </div>
+          <span class="news-date">2026.12.10</span>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-thumb"></div>
+        <div class="news-body">
+          <div>
+            <h4>연례 보안 컨퍼런스 참가 및 기술 발표</h4>
+            <p>최신 위협 대응 전략과 자동화 아키텍처 적용 방안을 소개했습니다.</p>
+          </div>
+          <span class="news-date">2026.11.24</span>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-thumb"></div>
+        <div class="news-body">
+          <div>
+            <h4>지능형 실시간 방어 체계 표준 수립</h4>
+            <p>기업 맞춤형 위협 인텔리전스 연동 및 운영 자동화 가이드를 공개합니다.</p>
+          </div>
+          <span class="news-date">2026.10.15</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <h2>우리 비즈니스의 안전한 성장을 위한다면<br>지금 함께하세요.</h2>
+    <a href="mailto:contact@example.com" class="btn-primary">문의하기</a>
+  </section>
+
+  <footer>
+    <div class="footer-info">
+      <strong>회사명 또는 사이트명</strong><br>
+      주소 : 서울특별시 영등포구 여의대방로 67길 22 | 전화 : 02-000-0000 | 이메일 : contact@example.com
+    </div>
+    <div class="footer-bottom">
+      <span>이용약관 | 개인정보처리방침</span>
+      <span>© 2026 Brand Inc. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+  </script>
+</body>
+</html>

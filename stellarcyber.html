@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StellarCyber - Open XDR 솔루션</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-light: #f8fafc;
+      --primary: #2563eb;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text-main); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 5%; background: rgba(11, 17, 32, 0.95);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2); color: var(--white);
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; }
+    nav > ul { display: flex; list-style: none; gap: 2.2rem; font-weight: 500; align-items: center; }
+    nav > ul > li { position: relative; padding: 0.5rem 0; }
+    nav > ul > li > a:hover { color: #60a5fa; }
+
+    .dropdown-menu {
+      display: none; position: absolute; top: 100%; left: 0; min-width: 180px;
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 8px;
+      padding: 0.5rem 0; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); list-style: none;
+    }
+    .dropdown:hover .dropdown-menu { display: block; }
+    .dropdown-menu li a { display: block; padding: 0.7rem 1.2rem; font-size: 0.95rem; color: #e2e8f0; }
+    .dropdown-menu li a:hover { background: #1e293b; color: #60a5fa; }
+
+    /* 서브페이지 상단 배너 */
+    .sub-hero {
+      padding: 11rem 10% 6rem;
+      background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+      color: var(--white);
+    }
+    .sub-hero .badge {
+      display: inline-block; background: rgba(37, 99, 235, 0.25); color: #60a5fa;
+      padding: 0.35rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem;
+    }
+    .sub-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 1rem; }
+    .sub-hero p { font-size: 1.15rem; color: #cbd5e1; max-width: 700px; }
+
+    section { padding: 5rem 10%; }
+    .section-title { margin-bottom: 3rem; }
+    .section-title h2 { font-size: 1.85rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .section-title p { color: var(--text-muted); }
+
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.8rem;
+    }
+    .feature-card {
+      padding: 2rem; border: 1px solid #e2e8f0; border-radius: 12px; background: var(--white);
+    }
+    .feature-card h3 { font-size: 1.2rem; margin-bottom: 0.7rem; color: var(--primary); }
+    .feature-card p { font-size: 0.95rem; color: var(--text-muted); }
+
+    .arch-box {
+      background: var(--bg-light); border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 2.5rem; margin-top: 2rem;
+    }
+    .arch-box ul { margin-left: 1.2rem; color: var(--text-main); line-height: 2; }
+
+    footer {
+      background: var(--bg-dark); color: #94a3b8; padding: 3.5rem 10%; font-size: 0.9rem;
+    }
+    .footer-bottom { border-top: 1px solid #1e293b; padding-top: 1.5rem; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">BRAND LOGO</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li class="dropdown">
+          <a href="index.html#solution" style="color: #60a5fa;">Solution ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="stellarcyber.html">StellarCyber</a></li>
+            <li><a href="qualys.html">Qualys</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#contact">News & Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="sub-hero">
+    <span class="badge">AI-Driven Open XDR Platform</span>
+    <h1>StellarCyber</h1>
+    <p>모든 보안 데이터를 단일 플랫폼으로 통합하고, AI 기반 상관분석과 자동화된 대응으로 지능형 사이버 위협을 조기에 탐지 및 차단합니다.</p>
+  </div>
+
+  <section>
+    <div class="section-title">
+      <h2>핵심 기능 (Key Capabilities)</h2>
+      <p>복잡한 보안 운영 환경을 단순화하고 탐지 정확도를 극대화합니다.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>개방형 데이터 수집 (Open XDR)</h3>
+        <p>방화벽, EDR, 클라우드, 네트워크 트래픽 등 벤더에 관계없이 다양한 이기종 로그와 패킷을 표준화하여 수집합니다.</p>
+      </div>
+      <div class="feature-card">
+        <h3>AI 기반 멀티레이어 상관분석</h3>
+        <p>머신러닝 엔진이 개별 알람을 킬체인(Kill-Chain) 단위의 하나의 인시던트로 자동 결합해 오탐을 획기적으로 줄입니다.</p>
+      </div>
+      <div class="feature-card">
+        <h3>네이티브 NDR 및 NDR+EDR 연계</h3>
+        <p>내장된 네트워크 탐지 및 대응(NDR) 센서와 기존 EDR 연동을 통해 사각지대 없는 가시성을 제공합니다.</p>
+      </div>
+      <div class="feature-card">
+        <h3>자동화 대응 (SOAR)</h3>
+        <p>위협 식별 즉시 방화벽 차단, 계정 격리 등 사전 정의된 플레이북을 실행해 평균 대응 시간(MTTR)을 단축합니다.</p>
+      </div>
+    </div>
+
+    <div class="arch-box">
+      <h3 style="margin-bottom: 1rem;">도입 기대효과</h3>
+      <ul>
+        <li>기존 보유 중인 보안 솔루션 교체 없이 그대로 연동하여 투자 비용 보호</li>
+        <li>망분리 및 온프레미스(폐쇄망) 환경에서도 완벽하게 동작하는 독립형 아키텍처 지원</li>
+        <li>보안 관제 인력의 수동 분석 업무 경감 및 위협 헌팅 효율 향상</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>회사명 또는 사이트명</strong> | 주소 : 서울특별시 영등포구 여의대방로 67길 22 | 이메일 : contact@example.com</div>
+    <div class="footer-bottom">© 2026 Brand Inc. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

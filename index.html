@@ -15,19 +15,29 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text-main); line-height: 1.6; }
+    html { overflow-y: scroll; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
     a { text-decoration: none; color: inherit; }
 
-    /* 상단 고정 헤더 & 드롭다운 */
+    /* 공통 상단 고정 헤더 */
     header {
-      position: fixed; top: 0; width: 100%; z-index: 1000;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1.2rem 5%; transition: background 0.3s, box-shadow 0.3s;
-      color: var(--white);
-    }
-    header.scrolled {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 76px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
       background: rgba(11, 17, 32, 0.95);
       box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      color: var(--white);
     }
     .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; }
     nav > ul { display: flex; list-style: none; gap: 2.2rem; font-weight: 500; align-items: center; }
@@ -43,16 +53,21 @@
     .dropdown-menu li a { display: block; padding: 0.7rem 1.2rem; font-size: 0.95rem; color: #e2e8f0; transition: background 0.2s, color 0.2s; }
     .dropdown-menu li a:hover { background: #1e293b; color: #60a5fa; }
 
+    .menu-toggle {
+      display: none; background: none; border: none; color: var(--white);
+      font-size: 1.8rem; cursor: pointer; line-height: 1;
+    }
+
     /* 히어로 섹션 */
     .hero {
-      height: 100vh;
+      min-height: 100vh;
+      padding: 76px 10% 0;
       background: linear-gradient(rgba(11, 17, 32, 0.72), rgba(11, 17, 32, 0.85)),
                   url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-      display: flex; flex-direction: column; justify-content: center;
-      padding: 0 10%; color: var(--white);
+      display: flex; flex-direction: column; justify-content: center; color: var(--white);
     }
-    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.2; margin-bottom: 1.2rem; }
-    .hero p { font-size: 1.15rem; color: #cbd5e1; max-width: 600px; margin-bottom: 2rem; }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.2; margin-bottom: 1.2rem; }
+    .hero p { font-size: 1.15rem; color: #cbd5e1; max-width: 600px; margin-bottom: 2rem; word-break: keep-all; }
     .btn-primary {
       display: inline-block; width: fit-content; padding: 0.85rem 2rem;
       background: var(--primary); color: var(--white); border-radius: 6px; font-weight: 600; transition: background 0.2s;
@@ -62,7 +77,7 @@
     section { padding: 6rem 10%; }
     .section-title { text-align: center; margin-bottom: 3.5rem; }
     .section-title h2 { font-size: 2rem; font-weight: 700; margin-bottom: 0.8rem; }
-    .section-title p { color: var(--text-muted); max-width: 620px; margin: 0 auto; }
+    .section-title p { color: var(--text-muted); max-width: 620px; margin: 0 auto; word-break: keep-all; }
 
     /* 사업분야 요약 */
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.8rem; }
@@ -72,11 +87,11 @@
     }
     .service-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.06); }
     .service-card h3 { font-size: 1.2rem; margin-bottom: 0.7rem; color: var(--bg-dark); }
-    .service-card p { font-size: 0.95rem; color: var(--text-muted); }
+    .service-card p { font-size: 0.95rem; color: var(--text-muted); word-break: keep-all; }
 
     /* 솔루션 요약 */
     .solution-section { background: var(--bg-light); }
-    .solution-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .solution-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
     .solution-card {
       background: var(--white); border: 1px solid #e2e8f0; border-radius: 12px;
       padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between;
@@ -88,7 +103,7 @@
       color: var(--primary); background: #eff6ff; padding: 0.3rem 0.8rem; border-radius: 20px; margin-bottom: 1rem;
     }
     .solution-card h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--bg-dark); }
-    .solution-card p { color: var(--text-muted); margin-bottom: 2rem; }
+    .solution-card p { color: var(--text-muted); margin-bottom: 2rem; word-break: keep-all; }
     .link-arrow { font-weight: 600; color: var(--primary); }
 
     /* CTA 배너 */
@@ -97,14 +112,32 @@
                   url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
       color: var(--white); text-align: center; padding: 5rem 10%;
     }
-    .cta-banner h2 { font-size: 1.9rem; margin-bottom: 1.5rem; }
+    .cta-banner h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin-bottom: 1.5rem; word-break: keep-all; }
 
     footer { background: var(--bg-dark); color: #94a3b8; padding: 3.5rem 10%; font-size: 0.9rem; }
     .footer-info { margin-bottom: 1.5rem; line-height: 1.8; }
     .footer-bottom { border-top: 1px solid #1e293b; padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
     @media (max-width: 768px) {
-      nav > ul { gap: 1rem; font-size: 0.9rem; }
+      header { padding: 0 6%; }
+      .menu-toggle { display: block; }
+      nav {
+        display: none; position: absolute; top: 76px; left: 0; width: 100%;
+        background: #0b1120; border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b;
+        padding: 1rem 6% 1.5rem; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      }
+      nav.open { display: block; }
+      nav > ul { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+      nav > ul > li { width: 100%; padding: 0.6rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+      nav > ul > li:last-child { border-bottom: none; }
+      .dropdown-menu {
+        position: static; display: none; width: 100%; background: #131c31;
+        border: none; box-shadow: none; margin-top: 0.5rem; padding: 0.3rem 0;
+      }
+      .dropdown.open .dropdown-menu { display: block; }
+      .dropdown-menu li a { padding: 0.6rem 1rem; font-size: 0.9rem; }
+      .hero, section, .cta-banner, footer { padding-left: 6%; padding-right: 6%; }
+      section { padding-top: 4rem; padding-bottom: 4rem; }
     }
   </style>
 </head>
@@ -112,12 +145,13 @@
 
   <header id="navbar">
     <a href="index.html" class="logo">BRAND LOGO</a>
-    <nav>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="메뉴 열기">☰</button>
+    <nav id="mainNav">
       <ul>
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="about.html">About</a></li>
-        <li class="dropdown">
-          <a href="stellarcyber.html">Solution ▾</a>
+        <li class="dropdown" id="solutionDropdown">
+          <a href="stellarcyber.html" id="solutionToggle">Solution ▾</a>
           <ul class="dropdown-menu">
             <li><a href="stellarcyber.html">StellarCyber</a></li>
             <li><a href="qualys.html">Qualys</a></li>
@@ -191,20 +225,31 @@
 
   <footer>
     <div class="footer-info">
-      <strong>회사명 또는 사이트명</strong><br>
-      주소 : 서울특별시 영등포구 여의대방로 67길 22 | 전화 : 02-000-0000 | 이메일 : contact@example.com
+      <strong>(주)디버티</strong><br>
+      대표이사 : 박용진 | 사업자등록번호 : 709-86-01089 | 서울시 영등포구 여의대방로 67길 22, 803호(여의도동 태양빌딩)<br>
+      전화 : 02-780-3855 | 팩스 : 02-782-3855 | 이메일 : yjpark@diverti.co.kr
     </div>
     <div class="footer-bottom">
       <span>이용약관 | 개인정보처리방침</span>
-      <span>© 2026 Brand Inc. All rights reserved.</span>
+      <span>© 2026 Diverti Inc. All rights reserved.</span>
     </div>
   </footer>
 
   <script>
-    window.addEventListener('scroll', () => {
-      const navbar = document.getElementById('navbar');
-      if (window.scrollY > 50) navbar.classList.add('scrolled');
-      else navbar.classList.remove('scrolled');
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+      menuToggle.textContent = mainNav.classList.contains('open') ? '✕' : '☰';
+    });
+
+    const solutionToggle = document.getElementById('solutionToggle');
+    const solutionDropdown = document.getElementById('solutionDropdown');
+    solutionToggle.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        solutionDropdown.classList.toggle('open');
+      }
     });
   </script>
 </body>

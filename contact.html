@@ -15,14 +15,28 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text-main); line-height: 1.6; }
+    html { overflow-y: scroll; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
     a { text-decoration: none; color: inherit; }
 
     header {
-      position: fixed; top: 0; width: 100%; z-index: 1000;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1.2rem 5%; background: rgba(11, 17, 32, 0.95);
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2); color: var(--white);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 76px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      background: rgba(11, 17, 32, 0.95);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      color: var(--white);
     }
     .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; }
     nav > ul { display: flex; list-style: none; gap: 2.2rem; font-weight: 500; align-items: center; }
@@ -32,11 +46,16 @@
     .dropdown-menu {
       display: none; position: absolute; top: 100%; left: 0; min-width: 180px;
       background: #0f172a; border: 1px solid #1e293b; border-radius: 8px;
-      padding: 0.5rem 0; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); list-style: none;
+      padding: 0.5rem 0; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); list-style: none; z-index: 1001;
     }
     .dropdown:hover .dropdown-menu { display: block; }
     .dropdown-menu li a { display: block; padding: 0.7rem 1.2rem; font-size: 0.95rem; color: #e2e8f0; }
     .dropdown-menu li a:hover { background: #1e293b; color: #60a5fa; }
+
+    .menu-toggle {
+      display: none; background: none; border: none; color: var(--white);
+      font-size: 1.8rem; cursor: pointer; line-height: 1;
+    }
 
     .sub-hero {
       padding: 11rem 10% 6rem;
@@ -48,12 +67,10 @@
       padding: 0.35rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem;
     }
     .sub-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 1rem; }
-    .sub-hero p { font-size: 1.15rem; color: #cbd5e1; max-width: 800px; }
+    .sub-hero p { font-size: 1.15rem; color: #cbd5e1; max-width: 700px; word-break: keep-all; }
 
     section { padding: 5rem 10%; }
-    .contact-container {
-      display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem;
-    }
+    .contact-container { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; }
     .contact-info {
       background: var(--bg-light); padding: 2.5rem; border-radius: 12px; border: 1px solid #e2e8f0;
       height: fit-content;
@@ -61,7 +78,7 @@
     .contact-info h2 { font-size: 1.5rem; margin-bottom: 1.5rem; }
     .info-item { margin-bottom: 1.5rem; }
     .info-item strong { display: block; font-size: 0.9rem; color: var(--primary); margin-bottom: 0.3rem; }
-    .info-item span { color: var(--text-main); font-size: 1rem; }
+    .info-item span { color: var(--text-main); font-size: 1rem; word-break: keep-all; }
 
     .contact-form {
       background: var(--white); padding: 2.5rem; border-radius: 12px; border: 1px solid #e2e8f0;
@@ -81,29 +98,51 @@
     .btn-submit:hover { background: #1d4ed8; }
 
     footer { background: var(--bg-dark); color: #94a3b8; padding: 3.5rem 10%; font-size: 0.9rem; }
-    .footer-bottom { border-top: 1px solid #1e293b; padding-top: 1.5rem; margin-top: 1.5rem; }
+    .footer-info { margin-bottom: 1.5rem; line-height: 1.8; }
+    .footer-bottom { border-top: 1px solid #1e293b; padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
-    @media (max-width: 860px) {
+    @media (max-width: 768px) {
+      header { padding: 0 6%; }
+      .menu-toggle { display: block; }
+      nav {
+        display: none; position: absolute; top: 76px; left: 0; width: 100%;
+        background: #0b1120; border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b;
+        padding: 1rem 6% 1.5rem; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      }
+      nav.open { display: block; }
+      nav > ul { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+      nav > ul > li { width: 100%; padding: 0.6rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+      nav > ul > li:last-child { border-bottom: none; }
+      .dropdown-menu {
+        position: static; display: none; width: 100%; background: #131c31;
+        border: none; box-shadow: none; margin-top: 0.5rem; padding: 0.3rem 0;
+      }
+      .dropdown.open .dropdown-menu { display: block; }
+      .dropdown-menu li a { padding: 0.6rem 1rem; font-size: 0.9rem; }
+      .sub-hero { padding: 8.5rem 6% 4.5rem; }
+      section, footer { padding-left: 6%; padding-right: 6%; }
+      section { padding-top: 4rem; padding-bottom: 4rem; }
       .contact-container { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-<header id="navbar">
+  <header id="navbar">
     <a href="index.html" class="logo">BRAND LOGO</a>
-    <nav>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="메뉴 열기">☰</button>
+    <nav id="mainNav">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
-        <li class="dropdown">
-          <a href="stellarcyber.html">Solution ▾</a>
+        <li class="dropdown" id="solutionDropdown">
+          <a href="stellarcyber.html" id="solutionToggle">Solution ▾</a>
           <ul class="dropdown-menu">
             <li><a href="stellarcyber.html">StellarCyber</a></li>
             <li><a href="qualys.html">Qualys</a></li>
           </ul>
         </li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -120,15 +159,15 @@
         <h2>연락처 안내</h2>
         <div class="info-item">
           <strong>주소</strong>
-          <span>서울특별시 영등포구 여의대방로 67길 22</span>
+          <span>서울특별시 영등포구 여의대방로 67길 22, 803호 (여의도동 태양빌딩)</span>
         </div>
         <div class="info-item">
-          <strong>대표 전화</strong>
-          <span>02-000-0000</span>
+          <strong>대표 전화 / 팩스</strong>
+          <span>Tel. 02-780-3855 / Fax. 02-782-3855</span>
         </div>
         <div class="info-item">
           <strong>이메일</strong>
-          <span>contact@example.com</span>
+          <span>yjpark@diverti.co.kr</span>
         </div>
         <div class="info-item">
           <strong>운영 시간</strong>
@@ -171,11 +210,34 @@
   </section>
 
   <footer>
-    <div><strong>회사명 또는 사이트명</strong> | 주소 : 서울특별시 영등포구 여의대방로 67길 22 | 이메일 : contact@example.com</div>
-    <div class="footer-bottom">© 2026 Brand Inc. All rights reserved.</div>
+    <div class="footer-info">
+      <strong>(주)디버티</strong><br>
+      대표이사 : 박용진 | 사업자등록번호 : 709-86-01089 | 서울시 영등포구 여의대방로 67길 22, 803호(여의도동 태양빌딩)<br>
+      전화 : 02-780-3855 | 팩스 : 02-782-3855 | 이메일 : yjpark@diverti.co.kr
+    </div>
+    <div class="footer-bottom">
+      <span>이용약관 | 개인정보처리방침</span>
+      <span>© 2026 Diverti Inc. All rights reserved.</span>
+    </div>
   </footer>
 
   <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+      menuToggle.textContent = mainNav.classList.contains('open') ? '✕' : '☰';
+    });
+
+    const solutionToggle = document.getElementById('solutionToggle');
+    const solutionDropdown = document.getElementById('solutionDropdown');
+    solutionToggle.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        solutionDropdown.classList.toggle('open');
+      }
+    });
+
     document.getElementById('inquiryForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const company = document.getElementById('company').value;
@@ -186,11 +248,16 @@
 
       const subject = encodeURIComponent(`[홈페이지 문의] ${solution} - ${company} (${name})`);
       const body = encodeURIComponent(
-        `회사/기관명: ${company}\n담당자: ${name}\n회신 이메일: ${email}\n관심 분야: ${solution}\n\n문의 내용:\n${message}`
+        `회사/기관명: ${company}
+담당자: ${name}
+회신 이메일: ${email}
+관심 분야: ${solution}
+
+문의 내용:
+${message}`
       );
-      window.location.href = `mailto:contact@example.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:yjpark@diverti.co.kr?subject=${subject}&body=${body}`;
     });
   </script>
-
 </body>
 </html>
